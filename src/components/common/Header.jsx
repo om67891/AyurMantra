@@ -1,0 +1,63 @@
+import React from 'react'
+
+const Header = ({ setSidebarOpen }) => {
+  const [language, setLanguage] = React.useState('EN')
+
+  const languages = [
+    { code: 'EN', label: 'EN' },
+    { code: 'HI', label: 'हिंदी' },
+    { code: 'TA', label: 'தமிழ்' },
+    { code: 'TE', label: 'తెలుగు' }
+  ]
+
+  return (
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 shadow-sm lg:px-6">
+      <div className="flex items-center">
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          className="mr-4 text-gray-500 lg:hidden"
+          onClick={() => setSidebarOpen(true)}
+        >
+          <span className="sr-only">Open sidebar</span>
+          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        {/* App title and subtitle */}
+        <div className="flex flex-col">
+          <h1 className="text-xl font-bold text-gray-900">Prakurti</h1>
+          <p className="text-xs text-gray-500">Ayurvedic Health Dashboard</p>
+        </div>
+      </div>
+
+      <div className="flex items-center space-x-4">
+        {/* Language switcher */}
+        <div className="relative">
+          <div className="flex items-center space-x-1 rounded-md border border-gray-300 bg-white px-3 py-1.5">
+            {languages.map((lang) => (
+              <button
+                key={lang.code}
+                className={`px-1 text-sm ${language === lang.code ? 'font-semibold text-gray-900' : 'text-gray-500 hover:text-gray-700'}`}
+                onClick={() => setLanguage(lang.code)}
+              >
+                {lang.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* User avatar */}
+        <div className="relative">
+          <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-green-500 flex items-center justify-center text-white font-semibold text-sm">
+            PP
+          </div>
+          <div className="absolute -top-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-green-500"></div>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+export default Header
